@@ -1,0 +1,15 @@
+{
+  "name": "@ft/tokens",
+  "version": "0.0.0",
+  "description": "First Tech 2.0 design tokens — CSS variables, TypeScript, JSON, and a Tailwind preset. Framework-neutral; adoptable on its own.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "echo \"[@ft/tokens] build pipeline lands in task #3\" && exit 0",
+    "typecheck": "echo \"[@ft/tokens] no types yet\" && exit 0",
+    "test": "echo \"[@ft/tokens] no tests yet\" && exit 0"
+  }
+}

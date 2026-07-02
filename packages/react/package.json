@@ -1,0 +1,15 @@
+{
+  "name": "@ft/react",
+  "version": "0.0.0",
+  "description": "First Tech 2.0 React component library (Tailwind + --ft-* tokens).",
+  "license": "UNLICENSED",
+  "type": "module",
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "echo \"[@ft/react] components land in the Atoms phase\" && exit 0",
+    "typecheck": "echo \"[@ft/react] no types yet\" && exit 0",
+    "test": "echo \"[@ft/react] no tests yet\" && exit 0"
+  }
+}

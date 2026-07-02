@@ -1,0 +1,15 @@
+{
+  "name": "@ft/brand-logos",
+  "version": "0.0.0",
+  "description": "First Tech 2.0 payment/brand marks (Visa, Mastercard, Amex, Discover, Apple Pay, Google Pay, App Store, Google Play, Venmo) as tree-shakeable SVG components for React + Lit. NOT a UI icon set — Lucide covers UI icons.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "echo \"[@ft/brand-logos] SVG components land in task #6\" && exit 0",
+    "typecheck": "echo \"[@ft/brand-logos] no types yet\" && exit 0",
+    "test": "echo \"[@ft/brand-logos] no tests yet\" && exit 0"
+  }
+}
