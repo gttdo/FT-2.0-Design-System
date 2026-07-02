@@ -2,6 +2,22 @@
 
 Running record of conventions and choices, with rationale. Newest first.
 
+## 2026-07-02 — Token build & naming conventions
+
+- **Engine: Style Dictionary v4** (programmatic API), single source `figma-extract.json`. Custom formats
+  emit the two-theme CSS, Tailwind preset, TS, and JSON. Structured to add native platforms later.
+- **CSS var naming, verified vs. convention:** semantic families, `--ft-space-*`, `--ft-radius-*`, and
+  `--ft-neutral-0` are byte-verified against Figma `get_variable_defs`. Other primitive ramp names
+  (`--ft-teal-500`, etc.), `--ft-elevation-1..4`, and the type ramp vars
+  (`--ft-font-size-<style>`, …) follow the **same confirmed `--ft-*` pattern** but Figma stores those
+  as composite/effect styles without a byte-verified web name — confirm against REST `codeSyntax` when
+  the authoritative source lands.
+- **Light gaps → omit, don't guess.** The 11 unverified Light tokens are omitted from the
+  `[data-theme="light"]` block (annotated inline) so they visibly inherit Dark rather than shipping a
+  guessed color. Smoke test asserts this fallback. See `packages/tokens/COVERAGE.md`.
+- **CI order:** `install → lint → build → typecheck → test` (build before typecheck/test so generated
+  `dist/` exists; `dist/` is gitignored and rebuilt in CI).
+
 ## 2026-07-02 — Phase 1 scaffold
 
 - **Package scope `@ft/*`.** Packages are named `@ft/tokens`, `@ft/react`, `@ft/web-components`,

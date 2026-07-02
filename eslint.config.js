@@ -19,4 +19,19 @@ export default tseslint.config(
       sourceType: 'module',
     },
   },
+  {
+    // Node scripts (build tooling, configs) run in the Node runtime.
+    files: ['**/*.mjs', '**/*.cjs', '**/*.config.js', '**/build.mjs'],
+    languageOptions: {
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
+        Buffer: 'readonly',
+        URL: 'readonly',
+        URLSearchParams: 'readonly',
+        __dirname: 'readonly',
+        __filename: 'readonly',
+      },
+    },
+  },
 );

@@ -1,0 +1,202 @@
+{
+  "$comment": "INTERIM extraction via Figma Dev Mode MCP node-crawl (get_variable_defs). Values are Figma-verified variable definitions, NOT rendered fills. This is the source-of-record for the interim token build; it will be replaced by a Figma Variables REST API or Tokens Studio export for full fidelity. See COVERAGE.md for gaps. Every value below cites the node it was read from.",
+  "meta": {
+    "figmaFile": "4nC8cUF7eO0tIzZfZtDI5v",
+    "extractedOn": "2026-07-02",
+    "method": "MCP node-crawl (interim)",
+    "provenance": {
+      "primitives": "13:98 (Neutral Ramp), 13:152 (Brand & Status Ramp), Colors page 4:5",
+      "semanticDark": "13:8 (Semantic Swatches) + 4:13 (Atoms, for focus/ring + *-subtle states)",
+      "semanticLight": "228:89 (Theming Light sampler) + 228:3497 (Light screen template)",
+      "type": "4:6 (Typography)",
+      "space": "4:7 (Spacing)",
+      "radiusElevation": "4:9 (Elevation & Radius)"
+    }
+  },
+
+  "primitives": {
+    "$comment": "Single mode. Hex read from swatch labels and confirmed against --ft-neutral-0 variable binding.",
+    "neutral": {
+      "0": "#ffffff",
+      "50": "#f4f6f8",
+      "100": "#e7eaee",
+      "200": "#cdd3da",
+      "300": "#aeb6bf",
+      "400": "#7b848f",
+      "500": "#5a626c",
+      "600": "#3b424b",
+      "700": "#2a2f36",
+      "800": "#1b1f24",
+      "850": "#14171b",
+      "900": "#0e1013",
+      "950": "#0a0b0d"
+    },
+    "teal": { "300": "#5fd6c7", "500": "#16b8a6", "700": "#0e8073" },
+    "green": { "500": "#17a24c", "700": "#0e7c3a" },
+    "blue": { "500": "#1aa5da", "700": "#12789f" },
+    "lime": { "500": "#8dc63f", "700": "#6ba023" },
+    "red": { "500": "#e5484d", "700": "#b4373b" },
+    "amber": { "500": "#f5a623", "700": "#c07e12" }
+  },
+
+  "semantic": {
+    "$comment": "Per-mode resolved values. 'dark' is complete (verified on-canvas). 'light' holds only values verified on a Light-mode node; unresolved Light values are null and listed in COVERAGE.md — NOT guessed. 'aliasDark' records the primitive whose value exactly equals the Dark resolved value (exact-hex match; null where the value is custom / matches no captured primitive).",
+    "bg/canvas": { "dark": "#0a0b0d", "light": "#ffffff", "aliasDark": "neutral.950" },
+    "bg/surface": { "dark": "#14171b", "light": "#f4f6f8", "aliasDark": "neutral.850" },
+    "bg/surface-raised": { "dark": "#1b1f24", "light": "#ffffff", "aliasDark": "neutral.800" },
+    "bg/inverse": { "dark": "#ffffff", "light": null, "aliasDark": "neutral.0" },
+    "border/subtle": { "dark": "#1b1f24", "light": "#e7eaee", "aliasDark": "neutral.800" },
+    "border/default": { "dark": "#2a2f36", "light": "#cdd3da", "aliasDark": "neutral.700" },
+    "border/strong": { "dark": "#3b424b", "light": null, "aliasDark": "neutral.600" },
+    "text/primary": { "dark": "#ffffff", "light": "#0a0b0d", "aliasDark": "neutral.0" },
+    "text/secondary": { "dark": "#aeb6bf", "light": "#3b424b", "aliasDark": "neutral.300" },
+    "text/tertiary": { "dark": "#7b848f", "light": "#5a626c", "aliasDark": "neutral.400" },
+    "text/on-accent": { "dark": "#0a0b0d", "light": "#ffffff", "aliasDark": "neutral.950" },
+    "accent/default": { "dark": "#16b8a6", "light": "#0b7065", "aliasDark": "teal.500" },
+    "accent/hover": { "dark": "#5fd6c7", "light": null, "aliasDark": "teal.300" },
+    "accent/pressed": { "dark": "#0e8073", "light": null, "aliasDark": "teal.700" },
+    "accent/subtle": { "dark": "#142d2e", "light": "#d5eded", "aliasDark": null },
+    "status/success": { "dark": "#17a24c", "light": "#0e7c3a", "aliasDark": "green.500" },
+    "status/success-subtle": { "dark": "#142a22", "light": "#e6efed", "aliasDark": null },
+    "status/error": { "dark": "#e5484d", "light": null, "aliasDark": "red.500" },
+    "status/error-subtle": { "dark": "#1a181d", "light": null, "aliasDark": null },
+    "status/warning": { "dark": "#f5a623", "light": "#996205", "aliasDark": "amber.500" },
+    "status/warning-subtle": { "dark": "#41341d", "light": "#f1f2f1", "aliasDark": null },
+    "status/info": { "dark": "#1aa5da", "light": "#12789f", "aliasDark": "blue.500" },
+    "status/info-subtle": { "dark": "#153341", "light": "#edf2f5", "aliasDark": null },
+    "focus/ring": { "dark": "#5fd6c7", "light": null, "aliasDark": "teal.300" },
+    "brand/gradient-1": { "dark": "#16b8a6", "light": null, "aliasDark": "teal.500" },
+    "brand/gradient-2": { "dark": "#17a24c", "light": null, "aliasDark": "green.500" },
+    "brand/gradient-3": { "dark": "#8dc63f", "light": null, "aliasDark": "lime.500" },
+    "brand/gradient-4": { "dark": "#1aa5da", "light": null, "aliasDark": "blue.500" }
+  },
+
+  "space": {
+    "$comment": "Mode-invariant. px.",
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "7": 32,
+    "8": 40,
+    "9": 48,
+    "10": 64,
+    "11": 80,
+    "12": 96
+  },
+
+  "radius": {
+    "$comment": "Mode-invariant. px (full = pill).",
+    "none": 0,
+    "sm": 6,
+    "md": 10,
+    "lg": 16,
+    "xl": 24,
+    "full": 999
+  },
+
+  "elevation": {
+    "$comment": "Mode-invariant drop shadows. Read as Figma effects.",
+    "1": { "x": 0, "y": 2, "blur": 8, "spread": 0, "color": "#00000024" },
+    "2": { "x": 0, "y": 4, "blur": 12, "spread": 0, "color": "#0000002e" },
+    "3": { "x": 0, "y": 8, "blur": 24, "spread": 0, "color": "#00000038" },
+    "4": { "x": 0, "y": 16, "blur": 40, "spread": 0, "color": "#00000042" }
+  },
+
+  "type": {
+    "$comment": "Mode-invariant. Roboto. size/lineHeight in px, letterSpacing in px.",
+    "display-large": {
+      "family": "Roboto",
+      "weight": 900,
+      "size": 57,
+      "lineHeight": 64,
+      "letterSpacing": -0.5
+    },
+    "display-small": {
+      "family": "Roboto",
+      "weight": 700,
+      "size": 45,
+      "lineHeight": 52,
+      "letterSpacing": -0.25
+    },
+    "heading-h1": {
+      "family": "Roboto",
+      "weight": 700,
+      "size": 36,
+      "lineHeight": 44,
+      "letterSpacing": -0.25
+    },
+    "heading-h2": {
+      "family": "Roboto",
+      "weight": 700,
+      "size": 28,
+      "lineHeight": 36,
+      "letterSpacing": 0
+    },
+    "heading-h3": {
+      "family": "Roboto",
+      "weight": 500,
+      "size": 24,
+      "lineHeight": 32,
+      "letterSpacing": 0
+    },
+    "heading-h4": {
+      "family": "Roboto",
+      "weight": 500,
+      "size": 20,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "body-large": {
+      "family": "Roboto",
+      "weight": 400,
+      "size": 18,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "body-medium": {
+      "family": "Roboto",
+      "weight": 400,
+      "size": 16,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "body-small": {
+      "family": "Roboto",
+      "weight": 400,
+      "size": 14,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "label-large": {
+      "family": "Roboto",
+      "weight": 500,
+      "size": 14,
+      "lineHeight": 20,
+      "letterSpacing": 0.1
+    },
+    "label-small": {
+      "family": "Roboto",
+      "weight": 500,
+      "size": 12,
+      "lineHeight": 16,
+      "letterSpacing": 0.2
+    },
+    "caption": {
+      "family": "Roboto",
+      "weight": 400,
+      "size": 12,
+      "lineHeight": 16,
+      "letterSpacing": 0
+    },
+    "overline": {
+      "family": "Roboto",
+      "weight": 500,
+      "size": 11,
+      "lineHeight": 16,
+      "letterSpacing": 1.5
+    }
+  }
+}

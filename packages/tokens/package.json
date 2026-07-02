@@ -7,9 +7,33 @@
   "publishConfig": {
     "access": "restricted"
   },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./css": "./dist/css/tokens.css",
+    "./tailwind": "./dist/tailwind-preset.js",
+    "./json": "./dist/tokens.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
-    "build": "echo \"[@ft/tokens] build pipeline lands in task #3\" && exit 0",
-    "typecheck": "echo \"[@ft/tokens] no types yet\" && exit 0",
-    "test": "echo \"[@ft/tokens] no tests yet\" && exit 0"
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "style-dictionary": "^4.3.0"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.8"
   }
 }
