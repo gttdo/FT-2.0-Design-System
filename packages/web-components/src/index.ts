@@ -2,3 +2,4 @@ export { FtButton, type FtButtonSize, type FtButtonVariant, type FtButtonState }
 export { FtTextField, type FtTextFieldState } from './TextField.js';
 export { FtCheckbox, type FtCheckboxSelected, type FtCheckboxState } from './Checkbox.js';
 export { FtRadio, type FtRadioState } from './Radio.js';
+export { FtSwitch, type FtSwitchState } from './Switch.js';

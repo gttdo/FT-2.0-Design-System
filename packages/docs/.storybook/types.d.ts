@@ -42,5 +42,11 @@ declare namespace JSX {
       value?: string;
       key?: string | number;
     };
+    'ft-switch': {
+      label?: string;
+      value?: boolean;
+      state?: 'default' | 'disabled' | 'focus';
+      key?: string | number;
+    };
   }
 }
