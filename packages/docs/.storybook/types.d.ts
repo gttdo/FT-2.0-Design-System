@@ -122,5 +122,18 @@ declare namespace JSX {
       ref?: import('react').Ref<HTMLElement>;
       key?: string | number;
     };
+    'ft-checkbox-group': { label?: string; children?: unknown; key?: string | number };
+    'ft-radio-group': { label?: string; children?: unknown; key?: string | number };
+    'ft-chip-group': { label?: string; children?: unknown; key?: string | number };
+    'ft-breadcrumbs': { ref?: import('react').Ref<HTMLElement>; key?: string | number };
+    'ft-pagination': { page?: number; count?: number; key?: string | number };
+    'ft-stepper': {
+      value?: number;
+      min?: number;
+      max?: number;
+      step?: number;
+      label?: string;
+      key?: string | number;
+    };
   }
 }

@@ -13,3 +13,7 @@ export { FtSlider, type FtSliderState } from './Slider.js';
 export { FtSelect, type FtSelectState, type FtSelectOption } from './Select.js';
 export { FtNotificationBanner, type FtNotificationBannerType } from './NotificationBanner.js';
 export { FtSegmentedControl, type FtSegmentedControlOption } from './SegmentedControl.js';
+export { FtCheckboxGroup, FtRadioGroup, FtChipGroup } from './groups.js';
+export { FtBreadcrumbs, type FtBreadcrumbItem } from './Breadcrumbs.js';
+export { FtPagination } from './Pagination.js';
+export { FtStepper } from './Stepper.js';

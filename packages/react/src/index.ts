@@ -37,3 +37,7 @@ export {
   type SegmentedControlProps,
   type SegmentedControlOption,
 } from './SegmentedControl.js';
+export { CheckboxGroup, RadioGroup, ChipGroup, type GroupProps } from './groups.js';
+export { Breadcrumbs, type BreadcrumbsProps, type BreadcrumbItem } from './Breadcrumbs.js';
+export { Pagination, type PaginationProps } from './Pagination.js';
+export { Stepper, type StepperProps } from './Stepper.js';
