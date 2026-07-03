@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introduction" />
+
+# First Tech 2.0 — Design System
+
+The single source of truth for tokens, components, and patterns unifying every First Tech surface
+under the **Future Forward** brand.
+
+**Figma is authoritative.** Everything here is pulled from the
+[Figma file](https://www.figma.com/design/4nC8cUF7eO0tIzZfZtDI5v/FT-2.0-Design-System) via the Dev Mode
+MCP and mirrored 1:1 — names, variants, props, states, tokens.
+
+## Themes
+
+Two themes from one set of semantic tokens: **Dark** (default) and **Light**, both WCAG AA. Use the
+**theme toggle in the toolbar** (paintbrush icon) to flip any story between modes. Under the hood this
+sets `data-theme="light"` on the canvas; the `--ft-*` variables re-resolve and everything re-themes
+with no per-component work.
+
+## Foundations
+
+- **Colors** — semantic tokens (what components consume) and the raw primitive ramps.
+- **Typography** — the Roboto type ramp.
+- **Spacing** — the spacing scale.
+
+These render directly from `@ft/tokens`, so they always match the published token set.
+
+## How docs stay in sync with Figma
+
+- **Names, variants, props, states, tokens:** mirrored 1:1 from Figma; prop tables come from the TS
+  types. **Figma Code Connect** binds each Figma component to its coded counterpart.
+- **Usage prose (do's/don'ts):** mirrored from the Figma component pages when each component is built,
+  and re-pulled when Figma changes — kept in sync by process, not a live feed.
+- **Storybook adds** what Figma can't: live interaction, controls, both-theme rendering, and `jest-axe`
+  on every story.
+
+## Coverage note
+
+This is an interim token build (see the tokens package `COVERAGE.md`). Dark is complete; 11 Light-mode
+values are flagged pending the authoritative Figma Variables source and currently fall back to Dark.

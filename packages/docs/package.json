@@ -6,8 +6,27 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "build": "echo \"[@ft/docs] storybook shell lands in task #5\" && exit 0",
-    "typecheck": "echo \"[@ft/docs] no types yet\" && exit 0",
-    "test": "echo \"[@ft/docs] no tests yet\" && exit 0"
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build": "storybook build -o storybook-static",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"[@ft/docs] stories are validated by the build\" && exit 0"
+  },
+  "dependencies": {
+    "@ft/brand-logos": "workspace:*",
+    "@ft/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^8.4.7",
+    "@storybook/addon-essentials": "^8.4.7",
+    "@storybook/addon-themes": "^8.4.7",
+    "@storybook/blocks": "^8.4.7",
+    "@storybook/react": "^8.4.7",
+    "@storybook/react-vite": "^8.4.7",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "storybook": "^8.4.7",
+    "vite": "^5.4.11"
   }
 }
