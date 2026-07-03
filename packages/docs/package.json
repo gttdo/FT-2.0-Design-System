@@ -9,7 +9,8 @@
     "storybook": "storybook dev -p 6006 --no-open",
     "build": "storybook build -o storybook-static",
     "typecheck": "tsc --noEmit",
-    "test": "echo \"[@ft/docs] stories are validated by the build\" && exit 0"
+    "test": "echo \"[@ft/docs] stories are validated by the build\" && exit 0",
+    "chromatic": "chromatic"
   },
   "dependencies": {
     "@ft/brand-logos": "workspace:*",
@@ -24,12 +25,13 @@
     "@storybook/addon-themes": "^8.4.7",
     "@storybook/blocks": "^8.4.7",
     "@storybook/manager-api": "^8.4.7",
-    "@storybook/theming": "^8.4.7",
     "@storybook/react": "^8.4.7",
     "@storybook/react-vite": "^8.4.7",
+    "@storybook/theming": "^8.4.7",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "autoprefixer": "^10.4.20",
+    "chromatic": "^18.0.1",
     "postcss": "^8.4.49",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
