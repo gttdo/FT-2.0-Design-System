@@ -10,7 +10,7 @@ const brandImage = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 export default create({
   base: 'light',
   brandTitle: 'First Tech 2.0 — Design System',
-  brandUrl: 'https://www.figma.com/design/4nC8cUF7eO0tIzZfZtDI5v/FT-2.0-Design-System',
+  brandUrl: 'https://www.figma.com/design/0LmEpKQt7MaSsr65NZp9xt/FT-2.0-Design-System?node-id=0-1',
   brandImage,
   brandTarget: '_blank',
 
