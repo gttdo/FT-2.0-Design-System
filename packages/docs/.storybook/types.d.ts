@@ -218,5 +218,40 @@ declare namespace JSX {
       ref?: import('react').Ref<HTMLElement>;
       key?: string | number;
     };
+    'ft-card': {
+      variant?: 'elevated' | 'outlined';
+      style?: import('react').CSSProperties;
+      children?: unknown;
+      key?: string | number;
+    };
+    'ft-section-header': {
+      heading?: string;
+      subtitle?: string;
+      children?: unknown;
+      key?: string | number;
+    };
+    'ft-account-card': {
+      meta?: string;
+      name?: string;
+      'balance-label'?: string;
+      balance?: string;
+      children?: unknown;
+      key?: string | number;
+    };
+    'ft-transaction-row': {
+      merchant?: string;
+      meta?: string;
+      amount?: string;
+      'amount-type'?: 'default' | 'positive';
+      children?: unknown;
+      key?: string | number;
+    };
+    'ft-transaction-list': {
+      heading?: string;
+      subtitle?: string;
+      children?: unknown;
+      ref?: import('react').Ref<HTMLElement>;
+      key?: string | number;
+    };
   }
 }
