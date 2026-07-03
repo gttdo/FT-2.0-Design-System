@@ -21,3 +21,4 @@ export {
   type IconButtonVariant,
   type IconButtonState,
 } from './IconButton.js';
+export { Chip, type ChipProps, type ChipState } from './Chip.js';

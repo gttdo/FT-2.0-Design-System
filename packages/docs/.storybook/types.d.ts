@@ -63,5 +63,13 @@ declare namespace JSX {
       children?: unknown;
       key?: string | number;
     };
+    'ft-chip': {
+      label?: string;
+      selected?: boolean;
+      state?: 'default' | 'disabled' | 'focus';
+      'show-icon'?: '';
+      children?: unknown;
+      key?: string | number;
+    };
   }
 }

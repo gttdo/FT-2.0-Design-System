@@ -5,3 +5,4 @@ export { FtRadio, type FtRadioState } from './Radio.js';
 export { FtSwitch, type FtSwitchState } from './Switch.js';
 export { FtBadge, type FtBadgeType, type FtBadgeEmphasis } from './Badge.js';
 export { FtIconButton, type FtIconButtonVariant, type FtIconButtonState } from './IconButton.js';
+export { FtChip, type FtChipState } from './Chip.js';
