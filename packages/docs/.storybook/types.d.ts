@@ -34,5 +34,13 @@ declare namespace JSX {
       state?: 'default' | 'disabled' | 'focus';
       key?: string | number;
     };
+    'ft-radio': {
+      label?: string;
+      selected?: boolean;
+      state?: 'default' | 'disabled' | 'focus';
+      name?: string;
+      value?: string;
+      key?: string | number;
+    };
   }
 }

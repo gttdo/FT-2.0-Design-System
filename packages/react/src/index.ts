@@ -12,3 +12,4 @@ export {
   type CheckboxSelected,
   type CheckboxState,
 } from './Checkbox.js';
+export { Radio, type RadioProps, type RadioState } from './Radio.js';
