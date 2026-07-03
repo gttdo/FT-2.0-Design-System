@@ -28,5 +28,11 @@ declare namespace JSX {
       children?: unknown;
       key?: string | number;
     };
+    'ft-checkbox': {
+      label?: string;
+      selected?: 'unchecked' | 'checked' | 'indeterminate';
+      state?: 'default' | 'disabled' | 'focus';
+      key?: string | number;
+    };
   }
 }
