@@ -15,3 +15,9 @@ export {
 export { Radio, type RadioProps, type RadioState } from './Radio.js';
 export { Switch, type SwitchProps, type SwitchState } from './Switch.js';
 export { Badge, type BadgeProps, type BadgeType, type BadgeEmphasis } from './Badge.js';
+export {
+  IconButton,
+  type IconButtonProps,
+  type IconButtonVariant,
+  type IconButtonState,
+} from './IconButton.js';

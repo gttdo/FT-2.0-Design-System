@@ -56,5 +56,12 @@ declare namespace JSX {
       children?: unknown;
       key?: string | number;
     };
+    'ft-icon-button': {
+      label?: string;
+      variant?: 'primary' | 'secondary' | 'ghost';
+      state?: 'default' | 'disabled' | 'focus';
+      children?: unknown;
+      key?: string | number;
+    };
   }
 }
