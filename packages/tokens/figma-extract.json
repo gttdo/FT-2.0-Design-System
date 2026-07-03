@@ -1,21 +1,17 @@
 {
-  "$comment": "INTERIM extraction via Figma Dev Mode MCP node-crawl (get_variable_defs). Values are Figma-verified variable definitions, NOT rendered fills. This is the source-of-record for the interim token build; it will be replaced by a Figma Variables REST API or Tokens Studio export for full fidelity. See COVERAGE.md for gaps. Every value below cites the node it was read from.",
+  "$comment": "AUTHORITATIVE extraction via the Figma Plugin API (figma.variables.getLocalVariablesAsync valuesByMode). Complete for both modes with the true alias graph and codeSyntax web names. Source-of-record for the token build. Type ramp and elevation are Figma text/effect STYLES (not variables), captured from their style definitions.",
   "meta": {
     "figmaFile": "4nC8cUF7eO0tIzZfZtDI5v",
     "extractedOn": "2026-07-02",
-    "method": "MCP node-crawl (interim)",
-    "provenance": {
-      "primitives": "13:98 (Neutral Ramp), 13:152 (Brand & Status Ramp), Colors page 4:5",
-      "semanticDark": "13:8 (Semantic Swatches) + 4:13 (Atoms, for focus/ring + *-subtle states)",
-      "semanticLight": "228:89 (Theming Light sampler) + 228:3497 (Light screen template)",
-      "type": "4:6 (Typography)",
-      "space": "4:7 (Spacing)",
-      "radiusElevation": "4:9 (Elevation & Radius)"
+    "method": "Figma Plugin API (authoritative — both modes + alias graph)",
+    "collections": {
+      "primitives": "Primitives (single mode 'Value')",
+      "semantic": "Semantic (modes: Dark=default, Light)"
     }
   },
 
   "primitives": {
-    "$comment": "Single mode. Hex read from swatch labels and confirmed against --ft-neutral-0 variable binding.",
+    "$comment": "Single mode. Verified variable values (codeSyntax --ft-<ramp>-<step>). teal/800 has no Figma web name but is a real primitive that accent/default aliases in Light.",
     "neutral": {
       "0": "#ffffff",
       "50": "#f4f6f8",
@@ -31,7 +27,7 @@
       "900": "#0e1013",
       "950": "#0a0b0d"
     },
-    "teal": { "300": "#5fd6c7", "500": "#16b8a6", "700": "#0e8073" },
+    "teal": { "300": "#5fd6c7", "500": "#16b8a6", "700": "#0e8073", "800": "#0b7065" },
     "green": { "500": "#17a24c", "700": "#0e7c3a" },
     "blue": { "500": "#1aa5da", "700": "#12789f" },
     "lime": { "500": "#8dc63f", "700": "#6ba023" },
@@ -40,39 +36,40 @@
   },
 
   "semantic": {
-    "$comment": "Per-mode resolved values. 'dark' is complete (verified on-canvas). 'light' holds only values verified on a Light-mode node; unresolved Light values are null and listed in COVERAGE.md — NOT guessed. 'aliasDark' records the primitive whose value exactly equals the Dark resolved value (exact-hex match; null where the value is custom / matches no captured primitive).",
-    "bg/canvas": { "dark": "#0a0b0d", "light": "#ffffff", "aliasDark": "neutral.950" },
-    "bg/surface": { "dark": "#14171b", "light": "#f4f6f8", "aliasDark": "neutral.850" },
-    "bg/surface-raised": { "dark": "#1b1f24", "light": "#ffffff", "aliasDark": "neutral.800" },
-    "bg/inverse": { "dark": "#ffffff", "light": null, "aliasDark": "neutral.0" },
-    "border/subtle": { "dark": "#1b1f24", "light": "#e7eaee", "aliasDark": "neutral.800" },
-    "border/default": { "dark": "#2a2f36", "light": "#cdd3da", "aliasDark": "neutral.700" },
-    "border/strong": { "dark": "#3b424b", "light": null, "aliasDark": "neutral.600" },
-    "text/primary": { "dark": "#ffffff", "light": "#0a0b0d", "aliasDark": "neutral.0" },
-    "text/secondary": { "dark": "#aeb6bf", "light": "#3b424b", "aliasDark": "neutral.300" },
-    "text/tertiary": { "dark": "#7b848f", "light": "#5a626c", "aliasDark": "neutral.400" },
-    "text/on-accent": { "dark": "#0a0b0d", "light": "#ffffff", "aliasDark": "neutral.950" },
-    "accent/default": { "dark": "#16b8a6", "light": "#0b7065", "aliasDark": "teal.500" },
-    "accent/hover": { "dark": "#5fd6c7", "light": null, "aliasDark": "teal.300" },
-    "accent/pressed": { "dark": "#0e8073", "light": null, "aliasDark": "teal.700" },
-    "accent/subtle": { "dark": "#142d2e", "light": "#d5eded", "aliasDark": null },
-    "status/success": { "dark": "#17a24c", "light": "#0e7c3a", "aliasDark": "green.500" },
-    "status/success-subtle": { "dark": "#142a22", "light": "#e6efed", "aliasDark": null },
-    "status/error": { "dark": "#e5484d", "light": null, "aliasDark": "red.500" },
-    "status/error-subtle": { "dark": "#1a181d", "light": null, "aliasDark": null },
-    "status/warning": { "dark": "#f5a623", "light": "#996205", "aliasDark": "amber.500" },
-    "status/warning-subtle": { "dark": "#41341d", "light": "#f1f2f1", "aliasDark": null },
-    "status/info": { "dark": "#1aa5da", "light": "#12789f", "aliasDark": "blue.500" },
-    "status/info-subtle": { "dark": "#153341", "light": "#edf2f5", "aliasDark": null },
-    "focus/ring": { "dark": "#5fd6c7", "light": null, "aliasDark": "teal.300" },
-    "brand/gradient-1": { "dark": "#16b8a6", "light": null, "aliasDark": "teal.500" },
-    "brand/gradient-2": { "dark": "#17a24c", "light": null, "aliasDark": "green.500" },
-    "brand/gradient-3": { "dark": "#8dc63f", "light": null, "aliasDark": "lime.500" },
-    "brand/gradient-4": { "dark": "#1aa5da", "light": null, "aliasDark": "blue.500" }
+    "$comment": "Per-mode value is either { alias: '<primitive>' } (true two-tier reference) or { hex } (raw). Both modes complete.",
+    "bg/canvas": { "dark": { "alias": "neutral/950" }, "light": { "alias": "neutral/0" } },
+    "bg/surface": { "dark": { "alias": "neutral/850" }, "light": { "alias": "neutral/50" } },
+    "bg/surface-raised": { "dark": { "alias": "neutral/800" }, "light": { "alias": "neutral/0" } },
+    "bg/inverse": { "dark": { "alias": "neutral/0" }, "light": { "alias": "neutral/950" } },
+    "border/subtle": { "dark": { "alias": "neutral/800" }, "light": { "alias": "neutral/100" } },
+    "border/default": { "dark": { "alias": "neutral/700" }, "light": { "alias": "neutral/200" } },
+    "border/strong": { "dark": { "alias": "neutral/600" }, "light": { "alias": "neutral/300" } },
+    "text/primary": { "dark": { "alias": "neutral/0" }, "light": { "alias": "neutral/950" } },
+    "text/secondary": { "dark": { "alias": "neutral/300" }, "light": { "alias": "neutral/600" } },
+    "text/tertiary": { "dark": { "alias": "neutral/400" }, "light": { "alias": "neutral/500" } },
+    "text/on-accent": { "dark": { "alias": "neutral/950" }, "light": { "alias": "neutral/0" } },
+    "accent/default": { "dark": { "alias": "teal/500" }, "light": { "alias": "teal/800" } },
+    "accent/hover": { "dark": { "alias": "teal/300" }, "light": { "hex": "#0a6157" } },
+    "accent/pressed": { "dark": { "alias": "teal/700" }, "light": { "hex": "#08524a" } },
+    "accent/subtle": { "dark": { "hex": "#142d2e" }, "light": { "hex": "#d5eded" } },
+    "status/success": { "dark": { "alias": "green/500" }, "light": { "alias": "green/700" } },
+    "status/success-subtle": { "dark": { "hex": "#142a22" }, "light": { "hex": "#e6efed" } },
+    "status/error": { "dark": { "alias": "red/500" }, "light": { "alias": "red/700" } },
+    "status/error-subtle": { "dark": { "hex": "#1a181d" }, "light": { "hex": "#ecdddf" } },
+    "status/warning": { "dark": { "alias": "amber/500" }, "light": { "hex": "#996205" } },
+    "status/warning-subtle": { "dark": { "hex": "#41341d" }, "light": { "hex": "#f1f2f1" } },
+    "status/info": { "dark": { "alias": "blue/500" }, "light": { "alias": "blue/700" } },
+    "status/info-subtle": { "dark": { "hex": "#153341" }, "light": { "hex": "#edf2f5" } },
+    "focus/ring": { "dark": { "alias": "teal/300" }, "light": { "alias": "teal/700" } },
+    "brand/gradient-1": { "dark": { "alias": "teal/500" }, "light": { "alias": "teal/500" } },
+    "brand/gradient-2": { "dark": { "alias": "green/500" }, "light": { "alias": "green/500" } },
+    "brand/gradient-3": { "dark": { "alias": "lime/500" }, "light": { "alias": "lime/500" } },
+    "brand/gradient-4": { "dark": { "alias": "blue/500" }, "light": { "alias": "blue/500" } }
   },
 
   "space": {
-    "$comment": "Mode-invariant. px.",
+    "$comment": "Mode-invariant primitive (px).",
+    "0": 0,
     "1": 4,
     "2": 8,
     "3": 12,
@@ -88,7 +85,7 @@
   },
 
   "radius": {
-    "$comment": "Mode-invariant. px (full = pill).",
+    "$comment": "Mode-invariant primitive (px; full = pill).",
     "none": 0,
     "sm": 6,
     "md": 10,
@@ -98,7 +95,7 @@
   },
 
   "elevation": {
-    "$comment": "Mode-invariant drop shadows. Read as Figma effects.",
+    "$comment": "Figma effect styles (not variables). Mode-invariant drop shadows.",
     "1": { "x": 0, "y": 2, "blur": 8, "spread": 0, "color": "#00000024" },
     "2": { "x": 0, "y": 4, "blur": 12, "spread": 0, "color": "#0000002e" },
     "3": { "x": 0, "y": 8, "blur": 24, "spread": 0, "color": "#00000038" },
@@ -106,7 +103,7 @@
   },
 
   "type": {
-    "$comment": "Mode-invariant. Roboto. size/lineHeight in px, letterSpacing in px.",
+    "$comment": "Figma text styles (not variables). Mode-invariant. Roboto. size/lineHeight px, letterSpacing px.",
     "display-large": {
       "family": "Roboto",
       "weight": 900,

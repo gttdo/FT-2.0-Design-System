@@ -1,17 +1,14 @@
 // FT 2.0 token build.
 //
-// Single source of truth: figma-extract.json (interim Figma MCP node-crawl).
+// Single source of truth: figma-extract.json (authoritative — Figma Plugin API, both modes + aliases).
 // Engine: Style Dictionary v4. Structured to add native (iOS/Android) platforms later.
 //
 // Outputs (dist/):
-//   css/tokens.css      :root (Dark, default) + [data-theme="light"] overrides
+//   css/tokens.css      :root (Dark, default) + [data-theme="light"] overrides. TWO-TIER: semantic
+//                       tokens reference primitives via var(--ft-*) where they alias one.
 //   tailwind-preset.js  theme.extend mapping --ft-* via var()
-//   index.js / .d.ts    programmatic tokens (nested) + flat theme maps
+//   index.js / .d.ts    programmatic tokens (nested) + flat per-theme maps (resolved hex)
 //   tokens.json         nested tokens + per-mode maps
-//
-// Golden rule: only Figma-verified values are emitted. Light tokens without a verified
-// value (see COVERAGE.md) are OMITTED from the Light block so they visibly fall back to
-// Dark rather than shipping a guessed color.
 
 import StyleDictionary from 'style-dictionary';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -23,39 +20,63 @@ const extract = JSON.parse(readFileSync(join(__dirname, 'figma-extract.json'), '
 
 const PREFIX = 'ft';
 const px = (n) => `${n}px`;
-/** Replicates Style Dictionary's name/kebab output: prefix + path joined by "-". */
 const varName = (...segments) => `${PREFIX}-${segments.join('-')}`;
+/** "bg/canvas" -> "ft-bg-canvas", "neutral/0" -> "ft-neutral-0". */
+const keyToName = (key) => `${PREFIX}-${key.replace(/\//g, '-')}`;
+const aliasToVar = (aliasKey) => `var(--${keyToName(aliasKey)})`;
 
 // ---------------------------------------------------------------------------
-// 1. Build the Style Dictionary source tree (Dark is canonical).
-//    Paths are authored so name/kebab yields the exact --ft-* names from Figma.
+// 1. Flatten primitives (for alias resolution) and build the SD source tree.
 // ---------------------------------------------------------------------------
 
-const sdTokens = { space: {}, radius: {}, elevation: {}, font: {} };
-
-// Primitives (mode-invariant) → --ft-<ramp>-<step> (e.g. --ft-neutral-0, verified in Figma)
+/** Primitive hex by Figma key, e.g. { "neutral/0": "#ffffff", "teal/800": "#0b7065" }. */
+const primByKey = {};
 const primitiveRamps = [];
 for (const [ramp, steps] of Object.entries(extract.primitives)) {
   if (ramp.startsWith('$')) continue;
   primitiveRamps.push(ramp);
-  sdTokens[ramp] = {};
-  for (const [step, hex] of Object.entries(steps)) {
-    sdTokens[ramp][step] = { value: hex, type: 'color' };
-  }
+  for (const [step, hex] of Object.entries(steps)) primByKey[`${ramp}/${step}`] = hex;
 }
 
-// Semantic (Dark values) → --ft-<family>-<name>. Grouped by the part before "/".
-const semanticGroups = new Set();
+const semanticFamilies = new Set();
+/** Per semantic token, keyed by --ft-* name: CSS value (var()-or-hex) and resolved hex, per mode. */
+const semantic = {};
+for (const [key, entry] of Object.entries(extract.semantic)) {
+  if (key.startsWith('$')) continue;
+  const name = keyToName(key);
+  semanticFamilies.add(key.split('/')[0]);
+  const modeCss = (m) => (m.alias ? aliasToVar(m.alias) : m.hex);
+  const modeHex = (m) => (m.alias ? primByKey[m.alias] : m.hex);
+  semantic[name] = {
+    darkCss: modeCss(entry.dark),
+    lightCss: modeCss(entry.light),
+    darkHex: modeHex(entry.dark),
+    lightHex: modeHex(entry.light),
+  };
+}
+
+const sdTokens = { space: {}, radius: {}, elevation: {}, font: {} };
+
+// Primitives → --ft-<ramp>-<step> (mode-invariant)
+for (const [ramp, steps] of Object.entries(extract.primitives)) {
+  if (ramp.startsWith('$')) continue;
+  sdTokens[ramp] = {};
+  for (const [step, hex] of Object.entries(steps))
+    sdTokens[ramp][step] = { value: hex, type: 'color' };
+}
+
+// Semantic → --ft-<family>-<name>. SD value is the resolved DARK hex (canonical); CSS aliasing is
+// layered on in the ft/css-themes format below.
 for (const [key, entry] of Object.entries(extract.semantic)) {
   if (key.startsWith('$')) continue;
   const [group, ...rest] = key.split('/');
-  const name = rest.join('-');
-  semanticGroups.add(group);
   sdTokens[group] = sdTokens[group] || {};
-  sdTokens[group][name] = { value: entry.dark, type: 'color' };
+  sdTokens[group][rest.join('-')] = {
+    value: entry.dark.alias ? primByKey[entry.dark.alias] : entry.dark.hex,
+    type: 'color',
+  };
 }
 
-// Spacing / radius (mode-invariant, px)
 for (const [k, v] of Object.entries(extract.space)) {
   if (k.startsWith('$')) continue;
   sdTokens.space[k] = { value: px(v), type: 'dimension' };
@@ -64,8 +85,6 @@ for (const [k, v] of Object.entries(extract.radius)) {
   if (k.startsWith('$')) continue;
   sdTokens.radius[k] = { value: px(v), type: 'dimension' };
 }
-
-// Elevation → composed box-shadow strings
 for (const [k, s] of Object.entries(extract.elevation)) {
   if (k.startsWith('$')) continue;
   sdTokens.elevation[k] = {
@@ -74,7 +93,6 @@ for (const [k, s] of Object.entries(extract.elevation)) {
   };
 }
 
-// Typography → family + per-style size / line-height / weight / letter-spacing
 sdTokens.font.family = { base: { value: 'Roboto', type: 'fontFamily' } };
 sdTokens.font.size = {};
 sdTokens.font['line-height'] = {};
@@ -89,20 +107,7 @@ for (const [style, t] of Object.entries(extract.type)) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Light overrides (verified only). Map of --ft-name -> hex.
-// ---------------------------------------------------------------------------
-
-const lightByName = {};
-const lightOmitted = [];
-for (const [key, entry] of Object.entries(extract.semantic)) {
-  if (key.startsWith('$')) continue;
-  const name = varName(...key.split('/'));
-  if (entry.light != null) lightByName[name] = entry.light;
-  else lightOmitted.push(name);
-}
-
-// ---------------------------------------------------------------------------
-// 3. Custom formats.
+// 2. Ordering + custom formats.
 // ---------------------------------------------------------------------------
 
 const GROUP_ORDER = [
@@ -129,32 +134,36 @@ const sortTokens = (tokens) =>
       groupRank(a.path) - groupRank(b.path) ||
       a.name.localeCompare(b.name, 'en', { numeric: true }),
   );
-
-const banner = (title) => `  /* ${title} */`;
+const isSemantic = (t) => semanticFamilies.has(t.path[0]);
 
 StyleDictionary.registerFormat({
   name: 'ft/css-themes',
   format: ({ dictionary }) => {
     const tokens = sortTokens(dictionary.allTokens);
+
+    // :root — primitives literal; semantic reference primitives via var() where they alias one.
     const root = [];
     let lastGroup = null;
     for (const t of tokens) {
       const g = t.path[0];
       if (g !== lastGroup) {
-        root.push(`${lastGroup === null ? '' : '\n'}${banner(g)}`);
+        root.push(`${lastGroup === null ? '' : '\n'}  /* ${g} */`);
         lastGroup = g;
       }
-      root.push(`  --${t.name}: ${t.value};`);
+      const value = isSemantic(t) ? semantic[t.name].darkCss : t.value;
+      root.push(`  --${t.name}: ${value};`);
     }
 
-    const light = Object.entries(lightByName).map(([name, val]) => `  --${name}: ${val};`);
-    const omitted = lightOmitted
-      .map((n) => `  /* --${n}: unverified in Light — falls back to Dark (see COVERAGE.md) */`)
-      .join('\n');
+    // Light — only semantic tokens whose Light value differs from Dark (others inherit).
+    const light = tokens
+      .filter(isSemantic)
+      .filter((t) => semantic[t.name].lightCss !== semantic[t.name].darkCss)
+      .map((t) => `  --${t.name}: ${semantic[t.name].lightCss};`);
 
     return `/**
  * First Tech 2.0 design tokens — generated by build.mjs. Do not edit by hand.
  * Dark is the default theme (:root). Light applies via [data-theme="light"].
+ * Two-tier: semantic tokens reference primitives via var(--ft-*) where they alias one.
  */
 
 :root {
@@ -162,54 +171,70 @@ ${root.join('\n')}
 }
 
 [data-theme='light'] {
-  /* Verified Light overrides (${light.length}). Tokens not listed inherit the Dark value above. */
+  /* Semantic overrides for Light (${light.length}). Tokens not listed are mode-invariant. */
 ${light.join('\n')}
-
-${omitted}
 }
 `;
   },
 });
 
+/** Flat name -> resolved value map for a theme. */
+const flatMap = (dictionary, theme) => {
+  const out = {};
+  for (const t of sortTokens(dictionary.allTokens)) {
+    out[`--${t.name}`] = isSemantic(t)
+      ? theme === 'light'
+        ? semantic[t.name].lightHex
+        : semantic[t.name].darkHex
+      : t.value;
+  }
+  return out;
+};
+
+/** Nested { group: { name: value } } tree (Dark/canonical values). */
+const nested = (dictionary) => {
+  const out = {};
+  for (const t of dictionary.allTokens) {
+    let node = out;
+    for (let i = 0; i < t.path.length - 1; i++) {
+      node[t.path[i]] = node[t.path[i]] || {};
+      node = node[t.path[i]];
+    }
+    node[t.path[t.path.length - 1]] = isSemantic(t) ? semantic[t.name].darkHex : t.value;
+  }
+  return out;
+};
+
 StyleDictionary.registerFormat({
   name: 'ft/json',
-  format: ({ dictionary }) => {
-    const flatDark = {};
-    for (const t of sortTokens(dictionary.allTokens)) flatDark[`--${t.name}`] = t.value;
-    const flatLight = {
-      ...flatDark,
-      ...Object.fromEntries(Object.entries(lightByName).map(([n, v]) => [`--${n}`, v])),
-    };
-    return JSON.stringify(
-      { $schema: 'ft-tokens', dark: flatDark, light: flatLight, tokens: nested(dictionary) },
+  format: ({ dictionary }) =>
+    JSON.stringify(
+      {
+        $schema: 'ft-tokens',
+        dark: flatMap(dictionary, 'dark'),
+        light: flatMap(dictionary, 'light'),
+        tokens: nested(dictionary),
+      },
       null,
       2,
-    );
-  },
+    ),
 });
 
 StyleDictionary.registerFormat({
   name: 'ft/js',
-  format: ({ dictionary }) => {
-    const flatDark = {};
-    for (const t of sortTokens(dictionary.allTokens)) flatDark[`--${t.name}`] = t.value;
-    const flatLight = {
-      ...flatDark,
-      ...Object.fromEntries(Object.entries(lightByName).map(([n, v]) => [`--${n}`, v])),
-    };
-    return `// Generated by build.mjs. Do not edit by hand.
-/** Flat CSS-variable name -> value maps, one per theme. */
-export const dark = ${JSON.stringify(flatDark, null, 2)};
+  format: ({ dictionary }) =>
+    `// Generated by build.mjs. Do not edit by hand.
+/** Flat CSS-variable name -> resolved value maps, one per theme. */
+export const dark = ${JSON.stringify(flatMap(dictionary, 'dark'), null, 2)};
 
-export const light = ${JSON.stringify(flatLight, null, 2)};
+export const light = ${JSON.stringify(flatMap(dictionary, 'light'), null, 2)};
 
-/** Nested, structured token tree (values are the Dark/canonical resolution). */
+/** Nested, structured token tree (Dark/canonical values). */
 export const tokens = ${JSON.stringify(nested(dictionary), null, 2)};
 
 export const themes = { dark, light };
 export default tokens;
-`;
-  },
+`,
 });
 
 StyleDictionary.registerFormat({
@@ -323,22 +348,8 @@ export default preset;
   },
 });
 
-/** Build a nested { group: { name: value } } tree for programmatic consumers. */
-function nested(dictionary) {
-  const out = {};
-  for (const t of dictionary.allTokens) {
-    let node = out;
-    for (let i = 0; i < t.path.length - 1; i++) {
-      node[t.path[i]] = node[t.path[i]] || {};
-      node = node[t.path[i]];
-    }
-    node[t.path[t.path.length - 1]] = t.value;
-  }
-  return out;
-}
-
 // ---------------------------------------------------------------------------
-// 4. Run.
+// 3. Run.
 // ---------------------------------------------------------------------------
 
 const sd = new StyleDictionary({
@@ -363,10 +374,9 @@ const sd = new StyleDictionary({
 mkdirSync(join(__dirname, 'dist'), { recursive: true });
 await sd.buildAllPlatforms();
 
-// Coverage summary for the build log.
-const totalSemantic = Object.keys(extract.semantic).filter((k) => !k.startsWith('$')).length;
+const semanticCount = Object.keys(semantic).length;
+const overrideCount = Object.values(semantic).filter((s) => s.lightCss !== s.darkCss).length;
 console.log(
-  `[@ft/tokens] built dist/ — Dark: ${totalSemantic}/${totalSemantic} semantic; ` +
-    `Light overrides: ${Object.keys(lightByName).length}; ` +
-    `Light omitted (fall back to Dark): ${lightOmitted.length} → see COVERAGE.md`,
+  `[@ft/tokens] built dist/ — authoritative: ${semanticCount} semantic tokens, both modes complete; ` +
+    `${overrideCount} Light overrides, ${semanticCount - overrideCount} mode-invariant.`,
 );

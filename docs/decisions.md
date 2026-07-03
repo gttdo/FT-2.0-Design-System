@@ -2,6 +2,21 @@
 
 Running record of conventions and choices, with rationale. Newest first.
 
+## 2026-07-02 — Authoritative token source (replaces interim node-crawl)
+
+- **Source is now the Figma Plugin API** (`figma.variables.getLocalVariablesAsync`, via `use_figma`),
+  read across BOTH modes with the full alias graph + `codeSyntax` web names. Closes all 11 Light gaps
+  the node-crawl couldn't reach — nothing is guessed. `figma-extract.json` now stores per-mode values
+  as `{ alias }` or `{ hex }`.
+- **True two-tier output:** semantic CSS vars reference primitives via `var(--ft-<primitive>)` where
+  they alias one; `[data-theme="light"]` re-points the 24 differing tokens. `brand/gradient-*` are
+  mode-invariant (identical both modes) → omitted from the Light block. Raw semantics (subtles,
+  `accent/hover|pressed` Light) emit literal hex. JS/JSON maps carry resolved hex.
+- **New facts:** `teal/800 = #0b7065` primitive (no Figma web name; `accent/default` Light aliases it);
+  `space/0 = 0`. **Type ramp and elevation are Figma text/effect STYLES, not variables** — sourced from
+  their style definitions; re-read via Plugin API if promoted to variables later.
+- Coverage is now **complete** — see `packages/tokens/COVERAGE.md` (rewritten).
+
 ## 2026-07-02 — Token build & naming conventions
 
 - **Engine: Style Dictionary v4** (programmatic API), single source `figma-extract.json`. Custom formats
