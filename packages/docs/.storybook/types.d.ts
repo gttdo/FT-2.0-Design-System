@@ -253,5 +253,50 @@ declare namespace JSX {
       ref?: import('react').Ref<HTMLElement>;
       key?: string | number;
     };
+    'ft-top-navigation-bar': {
+      label?: string;
+      children?: unknown;
+      ref?: import('react').Ref<HTMLElement>;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-data-table': {
+      caption?: string;
+      ref?: import('react').Ref<HTMLElement>;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-rate-card': {
+      eyebrow?: string;
+      rate?: string;
+      unit?: string;
+      detail?: string;
+      children?: unknown;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-footer': {
+      tagline?: string;
+      legal?: string;
+      children?: unknown;
+      ref?: import('react').Ref<HTMLElement>;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-sidebar': {
+      label?: string;
+      children?: unknown;
+      ref?: import('react').Ref<HTMLElement>;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-hero': {
+      eyebrow?: string;
+      headline?: string;
+      subtext?: string;
+      children?: unknown;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
   }
 }
