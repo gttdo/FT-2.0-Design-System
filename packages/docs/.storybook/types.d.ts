@@ -14,7 +14,10 @@ declare namespace JSX {
       state?: 'default' | 'hover' | 'disabled' | 'focus';
       label?: string;
       'show-icon'?: '';
+      slot?: string;
+      onClick?: (e: unknown) => void;
       children?: unknown;
+      key?: string | number;
     };
     'ft-text-field': {
       label?: string;
@@ -168,6 +171,7 @@ declare namespace JSX {
       open?: boolean;
       heading?: string;
       children?: unknown;
+      ref?: import('react').Ref<HTMLElement>;
       key?: string | number;
     };
     'ft-coach-tip': { heading?: string; body?: string; children?: unknown; key?: string | number };
@@ -180,6 +184,37 @@ declare namespace JSX {
     'ft-mobile-bottom-nav': {
       value?: string;
       label?: string;
+      ref?: import('react').Ref<HTMLElement>;
+      key?: string | number;
+    };
+    'ft-calendar': {
+      value?: string;
+      month?: string;
+      ref?: import('react').Ref<HTMLElement>;
+      key?: string | number;
+    };
+    'ft-date-picker': {
+      label?: string;
+      value?: string;
+      helper?: string;
+      placeholder?: string;
+      disabled?: boolean;
+      ref?: import('react').Ref<HTMLElement>;
+      key?: string | number;
+    };
+    'ft-bottom-sheet': {
+      open?: boolean;
+      heading?: string;
+      children?: unknown;
+      ref?: import('react').Ref<HTMLElement>;
+      key?: string | number;
+    };
+    'ft-file-uploader': {
+      label?: string;
+      hint?: string;
+      accept?: string;
+      multiple?: boolean;
+      disabled?: boolean;
       ref?: import('react').Ref<HTMLElement>;
       key?: string | number;
     };

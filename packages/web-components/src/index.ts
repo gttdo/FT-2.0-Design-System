@@ -29,3 +29,7 @@ export { FtModal } from './Modal.js';
 export { FtCoachTip } from './CoachTip.js';
 export { FtMobileTopAppBar } from './MobileTopAppBar.js';
 export { FtMobileBottomNav, type FtMobileNavItem } from './MobileBottomNav.js';
+export { FtCalendar } from './Calendar.js';
+export { FtDatePicker } from './DatePicker.js';
+export { FtBottomSheet } from './BottomSheet.js';
+export { FtFileUploader } from './FileUploader.js';
