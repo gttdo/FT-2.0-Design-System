@@ -110,5 +110,11 @@ declare namespace JSX {
       ref?: import('react').Ref<HTMLElement>;
       key?: string | number;
     };
+    'ft-notification-banner': {
+      type?: 'info' | 'success' | 'warning' | 'error';
+      message?: string;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
   }
 }

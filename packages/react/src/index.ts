@@ -27,3 +27,8 @@ export { StatusDot, type StatusDotProps, type StatusDotType } from './StatusDot.
 export { Progress, type ProgressProps, type ProgressType } from './Progress.js';
 export { Slider, type SliderProps, type SliderState } from './Slider.js';
 export { Select, type SelectProps, type SelectState } from './Select.js';
+export {
+  NotificationBanner,
+  type NotificationBannerProps,
+  type NotificationBannerType,
+} from './NotificationBanner.js';
