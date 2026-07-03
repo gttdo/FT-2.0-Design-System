@@ -48,5 +48,13 @@ declare namespace JSX {
       state?: 'default' | 'disabled' | 'focus';
       key?: string | number;
     };
+    'ft-badge': {
+      label?: string;
+      type?: 'neutral' | 'success' | 'error' | 'warning' | 'info';
+      emphasis?: 'subtle' | 'solid';
+      'show-icon'?: '';
+      children?: unknown;
+      key?: string | number;
+    };
   }
 }
