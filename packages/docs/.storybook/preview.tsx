@@ -3,6 +3,8 @@ import { withThemeByDataAttribute } from '@storybook/addon-themes';
 
 // The single token contract. Dark is :root; [data-theme="light"] flips the variables.
 import '@ft/tokens/css';
+// Tailwind layer (base/components/utilities) so React components' --ft-* utilities resolve.
+import './tailwind.css';
 
 const preview: Preview = {
   parameters: {

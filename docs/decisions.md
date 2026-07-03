@@ -2,6 +2,27 @@
 
 Running record of conventions and choices, with rationale. Newest first.
 
+## 2026-07-02 — Button (first atom, React)
+
+- **Figma "Style" → `variant` (the one prop rename).** React reserves the `style` DOM attribute, so the
+  variant prop is `variant`. Everything else mirrors Figma 1:1 (`size`, `state`, `label`, `showIcon`,
+  `icon`). Code Connect maps Figma `Style` → `variant` explicitly, so the mapping stays trivial.
+  Source: component set node `22:59`.
+- **`state` = native + optional force** (user decision). Hover/focus/disabled come from real interaction
+  (`:hover`, `:focus-visible`, native `disabled`); the `state` prop FORCES a visual via `data-state`
+  for stories/controlled display. `state="disabled"` also sets the `disabled` attribute.
+- **Height is not a token** — button height (44/36) = 2·padY + line-height, so we set padding + type and
+  let it hug (avoids mis-mapping `h-*` onto the FT spacing scale).
+- **Tailwind preset flattened** for clean utilities: `bg-accent`, `text-fg-on-accent`, `border-line`,
+  `ring-focus`, `ring-offset-canvas` (no doubled `bg-bg-*`). Full palette available to every color
+  utility; added `ringColor`/`ringOffsetColor`.
+- **Tailwind runs in Storybook** (docs): `tailwind.config.js` (preset + content globs over `../react`),
+  `postcss.config.cjs`, and a `@tailwind` layer imported in preview. The `@ft/react` package ships JS +
+  types only — consumers bring their own Tailwind + the `@ft/tokens` preset.
+- **Test harness:** vitest + jsdom + Testing Library + `jest-axe` (matcher augmented for vitest). This
+  is the reusable a11y harness for all future React components.
+- **Code Connect:** `*.figma.tsx` lives in `src` but is excluded from tsc (validated by the Figma CLI).
+
 ## 2026-07-02 — Authoritative token source (replaces interim node-crawl)
 
 - **Source is now the Figma Plugin API** (`figma.variables.getLocalVariablesAsync`, via `use_figma`),

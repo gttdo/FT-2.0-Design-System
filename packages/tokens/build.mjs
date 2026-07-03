@@ -262,24 +262,26 @@ StyleDictionary.registerFormat({
           .map(fn),
       );
 
+    // Flattened so utilities read cleanly: bg-accent, text-fg-on-accent, border-line, ring-focus.
     const colors = {
       transparent: 'transparent',
       current: 'currentColor',
-      bg: {
-        canvas: cv('ft-bg-canvas'),
-        surface: cv('ft-bg-surface'),
-        'surface-raised': cv('ft-bg-surface-raised'),
-        inverse: cv('ft-bg-inverse'),
-      },
-      text: {
-        primary: cv('ft-text-primary'),
+      // backgrounds
+      canvas: cv('ft-bg-canvas'),
+      surface: cv('ft-bg-surface'),
+      'surface-raised': cv('ft-bg-surface-raised'),
+      inverse: cv('ft-bg-inverse'),
+      // foreground (text)
+      fg: {
+        DEFAULT: cv('ft-text-primary'),
         secondary: cv('ft-text-secondary'),
         tertiary: cv('ft-text-tertiary'),
         'on-accent': cv('ft-text-on-accent'),
       },
-      border: {
-        subtle: cv('ft-border-subtle'),
+      // borders / lines
+      line: {
         DEFAULT: cv('ft-border-default'),
+        subtle: cv('ft-border-subtle'),
         strong: cv('ft-border-strong'),
       },
       accent: {
@@ -288,22 +290,16 @@ StyleDictionary.registerFormat({
         pressed: cv('ft-accent-pressed'),
         subtle: cv('ft-accent-subtle'),
       },
-      status: {
-        success: cv('ft-status-success'),
-        'success-subtle': cv('ft-status-success-subtle'),
-        error: cv('ft-status-error'),
-        'error-subtle': cv('ft-status-error-subtle'),
-        warning: cv('ft-status-warning'),
-        'warning-subtle': cv('ft-status-warning-subtle'),
-        info: cv('ft-status-info'),
-        'info-subtle': cv('ft-status-info-subtle'),
-      },
-      focus: { ring: cv('ft-focus-ring') },
+      success: { DEFAULT: cv('ft-status-success'), subtle: cv('ft-status-success-subtle') },
+      error: { DEFAULT: cv('ft-status-error'), subtle: cv('ft-status-error-subtle') },
+      warning: { DEFAULT: cv('ft-status-warning'), subtle: cv('ft-status-warning-subtle') },
+      info: { DEFAULT: cv('ft-status-info'), subtle: cv('ft-status-info-subtle') },
+      focus: cv('ft-focus-ring'),
       brand: {
-        'gradient-1': cv('ft-brand-gradient-1'),
-        'gradient-2': cv('ft-brand-gradient-2'),
-        'gradient-3': cv('ft-brand-gradient-3'),
-        'gradient-4': cv('ft-brand-gradient-4'),
+        1: cv('ft-brand-gradient-1'),
+        2: cv('ft-brand-gradient-2'),
+        3: cv('ft-brand-gradient-3'),
+        4: cv('ft-brand-gradient-4'),
       },
     };
 
@@ -326,10 +322,11 @@ StyleDictionary.registerFormat({
       theme: {
         extend: {
           colors,
-          textColor: colors.text,
-          backgroundColor: colors.bg,
-          borderColor: colors.border,
-          ringColor: { DEFAULT: cv('ft-focus-ring') },
+          ringColor: { DEFAULT: cv('ft-focus-ring'), focus: cv('ft-focus-ring') },
+          ringOffsetColor: {
+            canvas: cv('ft-bg-canvas'),
+            surface: cv('ft-bg-surface'),
+          },
           spacing,
           borderRadius,
           boxShadow,

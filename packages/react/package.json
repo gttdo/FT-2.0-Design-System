@@ -1,15 +1,44 @@
 {
   "name": "@ft/react",
   "version": "0.0.0",
-  "description": "First Tech 2.0 React component library (Tailwind + --ft-* tokens).",
+  "description": "First Tech 2.0 React component library (Tailwind utilities + --ft-* tokens).",
   "license": "UNLICENSED",
   "type": "module",
   "publishConfig": {
     "access": "restricted"
   },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
   "scripts": {
-    "build": "echo \"[@ft/react] components land in the Atoms phase\" && exit 0",
-    "typecheck": "echo \"[@ft/react] no types yet\" && exit 0",
-    "test": "echo \"[@ft/react] no tests yet\" && exit 0"
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@figma/code-connect": "^1.3.3",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "jest-axe": "^9.0.0",
+    "@types/jest-axe": "^3.5.9",
+    "jsdom": "^25.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vitest": "^2.1.8"
   }
 }
