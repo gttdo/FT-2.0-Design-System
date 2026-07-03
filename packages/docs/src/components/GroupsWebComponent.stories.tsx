@@ -3,6 +3,7 @@ import '@ft/web-components'; // registers group + atom elements
 
 const meta: Meta = {
   title: 'Components/Groups/Web Component',
+  id: 'components-groups-web-component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

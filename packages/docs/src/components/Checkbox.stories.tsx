@@ -3,6 +3,7 @@ import { Checkbox, type CheckboxSelected, type CheckboxState } from '@ft/react';
 
 const meta = {
   title: 'Components/Checkbox/React',
+  id: 'components-checkbox',
   component: Checkbox,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Remember me', selected: false, state: 'default' },

@@ -3,6 +3,7 @@ import { StatusDot, type StatusDotType } from '@ft/react';
 
 const meta = {
   title: 'Components/Status Dot/React',
+  id: 'components-status-dot',
   component: StatusDot,
   parameters: { a11y: { test: 'error' } },
   args: { type: 'success', label: 'Active' },

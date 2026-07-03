@@ -5,6 +5,7 @@ import '@ft/web-components';
 
 const meta: Meta = {
   title: 'Components/Dates & Files/Web Component',
+  id: 'components-dates-files-web-component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

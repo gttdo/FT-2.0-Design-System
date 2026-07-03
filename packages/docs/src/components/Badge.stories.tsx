@@ -3,6 +3,7 @@ import { Badge, type BadgeType, type BadgeEmphasis } from '@ft/react';
 
 const meta = {
   title: 'Components/Badge/React',
+  id: 'components-badge',
   component: Badge,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Badge', type: 'neutral', emphasis: 'subtle', showIcon: false },

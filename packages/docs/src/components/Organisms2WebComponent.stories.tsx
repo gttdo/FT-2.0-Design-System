@@ -6,6 +6,7 @@ import { FtLogo } from '../FtLogo.js';
 
 const meta: Meta = {
   title: 'Organisms/Navigation & Layout/Web Component',
+  id: 'organisms-navigation-layout-web-component',
   parameters: { a11y: { test: 'error' }, layout: 'fullscreen' },
 };
 export default meta;

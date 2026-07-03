@@ -3,6 +3,7 @@ import { Radio, type RadioState } from '@ft/react';
 
 const meta = {
   title: 'Components/Radio/React',
+  id: 'components-radio',
   component: Radio,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Email', selected: false, state: 'default' },

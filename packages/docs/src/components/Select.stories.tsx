@@ -11,6 +11,7 @@ const OPTIONS = (
 
 const meta = {
   title: 'Components/Select/React',
+  id: 'components-select',
   component: Select,
   parameters: { a11y: { test: 'error' } },
   args: {

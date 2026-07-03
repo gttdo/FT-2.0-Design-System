@@ -20,6 +20,7 @@ const cellLabel = {
 
 const meta: Meta<Args> = {
   title: 'Components/Button/Web Component',
+  id: 'components-button-web-component',
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Button', variant: 'primary', size: 'medium', state: 'default', showIcon: false },
   argTypes: {

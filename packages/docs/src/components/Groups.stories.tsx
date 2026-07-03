@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { CheckboxGroup, RadioGroup, ChipGroup, Checkbox, Radio, Chip } from '@ft/react';
 
-const meta: Meta = { title: 'Components/Groups/React', parameters: { a11y: { test: 'error' } } };
+const meta: Meta = {
+  title: 'Components/Groups/React',
+  id: 'components-groups',
+  parameters: { a11y: { test: 'error' } },
+};
 export default meta;
 type Story = StoryObj;
 

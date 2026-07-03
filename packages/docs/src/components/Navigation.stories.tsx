@@ -4,6 +4,7 @@ import { Breadcrumbs, Pagination, Stepper } from '@ft/react';
 
 const meta: Meta = {
   title: 'Components/Navigation/React',
+  id: 'components-navigation',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

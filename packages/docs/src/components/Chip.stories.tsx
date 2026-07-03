@@ -4,6 +4,7 @@ import { Check } from 'lucide-react';
 
 const meta = {
   title: 'Components/Chip/React',
+  id: 'components-chip',
   component: Chip,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Savings', selected: false, state: 'default', showIcon: false },

@@ -4,6 +4,7 @@ import { Slider } from '@ft/react';
 
 const meta = {
   title: 'Components/Slider/React',
+  id: 'components-slider',
   component: Slider,
   parameters: { a11y: { test: 'error' } },
   args: { value: 60, state: 'default', 'aria-label': 'Volume' },

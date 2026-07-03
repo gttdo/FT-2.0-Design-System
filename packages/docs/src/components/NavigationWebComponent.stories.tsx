@@ -5,6 +5,7 @@ import '@ft/web-components';
 
 const meta: Meta = {
   title: 'Components/Navigation/Web Component',
+  id: 'components-navigation-web-component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

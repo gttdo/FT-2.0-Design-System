@@ -4,6 +4,7 @@ import { Mail } from 'lucide-react';
 
 const meta = {
   title: 'Components/Text Field/React',
+  id: 'components-text-field',
   component: TextField,
   parameters: { a11y: { test: 'error' } },
   args: {

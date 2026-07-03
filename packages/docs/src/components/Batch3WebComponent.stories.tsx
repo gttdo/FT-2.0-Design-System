@@ -5,6 +5,7 @@ import '@ft/web-components';
 
 const meta: Meta = {
   title: 'Components/Overlays & Mobile/Web Component',
+  id: 'components-overlays-mobile-web-component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

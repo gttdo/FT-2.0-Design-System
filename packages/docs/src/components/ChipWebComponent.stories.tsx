@@ -9,6 +9,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Chip/Web Component',
+  id: 'components-chip-web-component',
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Savings', selected: false, state: 'default' },
   argTypes: {

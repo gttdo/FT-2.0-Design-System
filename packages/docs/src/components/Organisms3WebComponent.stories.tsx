@@ -5,6 +5,7 @@ import '@ft/web-components';
 
 const meta: Meta = {
   title: 'Organisms/Content & Forms/Web Component',
+  id: 'organisms-content-forms-web-component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

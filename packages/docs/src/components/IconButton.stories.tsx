@@ -4,6 +4,7 @@ import { Heart } from 'lucide-react';
 
 const meta = {
   title: 'Components/Icon Button/React',
+  id: 'components-icon-button',
   component: IconButton,
   parameters: { a11y: { test: 'error' } },
   args: {

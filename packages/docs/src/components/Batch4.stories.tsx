@@ -4,6 +4,7 @@ import { Calendar, DatePicker, BottomSheet, FileUploader, Button } from '@ft/rea
 
 const meta: Meta = {
   title: 'Components/Dates & Files/React',
+  id: 'components-dates-files',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

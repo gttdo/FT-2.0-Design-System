@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 const meta = {
   title: 'Components/Button/React',
+  id: 'components-button',
   component: Button,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Button', variant: 'primary', size: 'medium', state: 'default', showIcon: false },

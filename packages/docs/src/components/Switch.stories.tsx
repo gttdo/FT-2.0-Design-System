@@ -3,6 +3,7 @@ import { Switch, type SwitchState } from '@ft/react';
 
 const meta = {
   title: 'Components/Switch/React',
+  id: 'components-switch',
   component: Switch,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Notifications', value: false, state: 'default' },

@@ -9,6 +9,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Checkbox/Web Component',
+  id: 'components-checkbox-web-component',
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Remember me', selected: 'unchecked', state: 'default' },
   argTypes: {

@@ -5,6 +5,7 @@ import '@ft/web-components';
 
 const meta: Meta = {
   title: 'Components/Data & Disclosure/Web Component',
+  id: 'components-data-disclosure-web-component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

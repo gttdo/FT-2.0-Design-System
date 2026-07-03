@@ -14,6 +14,7 @@ import { Check, Home, ArrowLeftRight, PiggyBank, MoreHorizontal, MoreVertical } 
 
 const meta: Meta = {
   title: 'Components/Overlays & Mobile/React',
+  id: 'components-overlays-mobile',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

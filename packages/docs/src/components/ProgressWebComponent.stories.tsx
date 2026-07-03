@@ -8,6 +8,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Progress/Web Component',
+  id: 'components-progress-web-component',
   parameters: { a11y: { test: 'error' } },
   args: { type: 'linear', value: 60 },
   argTypes: {

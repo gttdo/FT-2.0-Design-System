@@ -8,6 +8,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Slider/Web Component',
+  id: 'components-slider-web-component',
   parameters: { a11y: { test: 'error' } },
   args: { value: 60, state: 'default' },
   argTypes: {

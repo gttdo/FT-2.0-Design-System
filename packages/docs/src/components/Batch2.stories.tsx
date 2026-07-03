@@ -5,6 +5,7 @@ import { Inbox } from 'lucide-react';
 
 const meta: Meta = {
   title: 'Components/Data & Disclosure/React',
+  id: 'components-data-disclosure',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

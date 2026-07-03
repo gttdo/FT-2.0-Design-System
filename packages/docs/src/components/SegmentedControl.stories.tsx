@@ -10,6 +10,7 @@ const OPTIONS = [
 
 const meta = {
   title: 'Components/Segmented Control/React',
+  id: 'components-segmented-control',
   component: SegmentedControl,
   parameters: { a11y: { test: 'error' } },
   args: { options: OPTIONS, value: 'week', 'aria-label': 'Range' },

@@ -3,6 +3,7 @@ import { NotificationBanner, type NotificationBannerType } from '@ft/react';
 
 const meta = {
   title: 'Components/Notification Banner/React',
+  id: 'components-notification-banner',
   component: NotificationBanner,
   parameters: { a11y: { test: 'error' } },
   args: { type: 'info', message: 'Your notification message appears here with details.' },

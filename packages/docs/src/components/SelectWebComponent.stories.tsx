@@ -35,6 +35,7 @@ function WcSelect(args: Args & { key?: string }) {
 
 const meta: Meta<Args> = {
   title: 'Components/Select/Web Component',
+  id: 'components-select-web-component',
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Account', helper: 'Choose an account', state: 'default', required: false },
   argTypes: {

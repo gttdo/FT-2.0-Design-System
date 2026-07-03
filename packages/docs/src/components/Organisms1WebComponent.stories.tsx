@@ -5,6 +5,7 @@ import '@ft/web-components';
 
 const meta: Meta = {
   title: 'Organisms/Cards & Transactions/Web Component',
+  id: 'organisms-cards-transactions-web-component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

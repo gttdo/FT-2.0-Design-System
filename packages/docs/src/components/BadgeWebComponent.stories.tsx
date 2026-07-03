@@ -9,6 +9,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Badge/Web Component',
+  id: 'components-badge-web-component',
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Badge', type: 'neutral', emphasis: 'subtle' },
   argTypes: {

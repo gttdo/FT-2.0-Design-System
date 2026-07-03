@@ -3,6 +3,7 @@ import { Progress } from '@ft/react';
 
 const meta = {
   title: 'Components/Progress/React',
+  id: 'components-progress',
   component: Progress,
   parameters: { a11y: { test: 'error' } },
   args: { type: 'linear', value: 60, 'aria-label': 'Loading' },

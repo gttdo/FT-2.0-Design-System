@@ -17,6 +17,7 @@ import {
 
 const meta: Meta = {
   title: 'Organisms/Content & Forms/React',
+  id: 'organisms-content-forms',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;
