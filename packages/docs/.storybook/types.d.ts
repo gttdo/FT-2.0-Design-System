@@ -49,6 +49,8 @@ declare namespace JSX {
       label?: string;
       value?: boolean;
       state?: 'default' | 'disabled' | 'focus';
+      slot?: string;
+      'aria-label'?: string;
       key?: string | number;
     };
     'ft-badge': {
@@ -294,6 +296,59 @@ declare namespace JSX {
       eyebrow?: string;
       headline?: string;
       subtext?: string;
+      children?: unknown;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-settings-list': {
+      children?: unknown;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-settings-list-item': {
+      heading?: string;
+      description?: string;
+      value?: string;
+      href?: string;
+      children?: unknown;
+      key?: string | number;
+    };
+    'ft-kpi-row': {
+      ref?: import('react').Ref<HTMLElement>;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-product-card': {
+      eyebrow?: string;
+      heading?: string;
+      description?: string;
+      rate?: string;
+      unit?: string;
+      children?: unknown;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-article-card': {
+      meta?: string;
+      heading?: string;
+      excerpt?: string;
+      href?: string;
+      'link-label'?: string;
+      children?: unknown;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-tabs-panel': {
+      value?: string;
+      label?: string;
+      children?: unknown;
+      ref?: import('react').Ref<HTMLElement>;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-form': {
+      heading?: string;
+      description?: string;
       children?: unknown;
       style?: import('react').CSSProperties;
       key?: string | number;
