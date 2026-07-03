@@ -15,6 +15,7 @@
     "@ft/brand-logos": "workspace:*",
     "@ft/react": "workspace:*",
     "@ft/tokens": "workspace:*",
+    "@ft/web-components": "workspace:*",
     "lucide-react": "^0.469.0"
   },
   "devDependencies": {
