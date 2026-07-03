@@ -16,5 +16,17 @@ declare namespace JSX {
       'show-icon'?: '';
       children?: unknown;
     };
+    'ft-text-field': {
+      label?: string;
+      value?: string;
+      helper?: string;
+      placeholder?: string;
+      state?: 'default' | 'focus' | 'filled' | 'error' | 'success' | 'disabled';
+      required?: boolean;
+      'show-leading-icon'?: '';
+      'show-helper'?: boolean;
+      children?: unknown;
+      key?: string | number;
+    };
   }
 }
