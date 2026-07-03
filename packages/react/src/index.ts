@@ -23,3 +23,6 @@ export {
 } from './IconButton.js';
 export { Chip, type ChipProps, type ChipState } from './Chip.js';
 export { Avatar, type AvatarProps, type AvatarType, type AvatarSize } from './Avatar.js';
+export { StatusDot, type StatusDotProps, type StatusDotType } from './StatusDot.js';
+export { Progress, type ProgressProps, type ProgressType } from './Progress.js';
+export { Slider, type SliderProps, type SliderState } from './Slider.js';

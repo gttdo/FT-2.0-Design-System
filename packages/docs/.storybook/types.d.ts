@@ -79,5 +79,26 @@ declare namespace JSX {
       children?: unknown;
       key?: string | number;
     };
+    'ft-status-dot': {
+      type?: 'neutral' | 'success' | 'error' | 'warning' | 'info';
+      label?: string;
+      key?: string | number;
+    };
+    'ft-progress': {
+      type?: 'linear' | 'circular';
+      value?: number;
+      'aria-label'?: string;
+      style?: import('react').CSSProperties;
+      key?: string | number;
+    };
+    'ft-slider': {
+      value?: number;
+      min?: number;
+      max?: number;
+      step?: number;
+      state?: 'default' | 'disabled';
+      label?: string;
+      key?: string | number;
+    };
   }
 }

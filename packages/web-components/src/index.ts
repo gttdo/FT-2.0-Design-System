@@ -7,3 +7,6 @@ export { FtBadge, type FtBadgeType, type FtBadgeEmphasis } from './Badge.js';
 export { FtIconButton, type FtIconButtonVariant, type FtIconButtonState } from './IconButton.js';
 export { FtChip, type FtChipState } from './Chip.js';
 export { FtAvatar, type FtAvatarType, type FtAvatarSize } from './Avatar.js';
+export { FtStatusDot, type FtStatusDotType } from './StatusDot.js';
+export { FtProgress, type FtProgressType } from './Progress.js';
+export { FtSlider, type FtSliderState } from './Slider.js';
