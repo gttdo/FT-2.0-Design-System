@@ -7,9 +7,54 @@
   "publishConfig": {
     "access": "restricted"
   },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./lit": {
+      "types": "./dist/lit.d.ts",
+      "import": "./dist/lit.js"
+    }
+  },
+  "sideEffects": [
+    "./dist/lit.js"
+  ],
   "scripts": {
-    "build": "echo \"[@ft/brand-logos] SVG components land in task #6\" && exit 0",
-    "typecheck": "echo \"[@ft/brand-logos] no types yet\" && exit 0",
-    "test": "echo \"[@ft/brand-logos] no tests yet\" && exit 0"
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fortawesome/free-brands-svg-icons": "^6.7.2"
+  },
+  "peerDependencies": {
+    "lit": ">=3",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "lit": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "lit": "^3.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vitest": "^2.1.8"
   }
 }

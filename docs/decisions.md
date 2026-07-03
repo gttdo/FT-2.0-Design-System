@@ -32,6 +32,12 @@ Running record of conventions and choices, with rationale. Newest first.
   - **Open flag:** these are trademarks with brand usage guidelines. Before production, legal/brand
     may require swapping to each network's official brand asset (Visa, Mastercard, etc. publish
     exact-spec SVGs). Not blocking for v1.
+  - **Venmo:** not available in Font Awesome Free (Pro-only in 6.7.2). Shipped as an interim
+    placeholder "V" glyph (`VENMO_PLACEHOLDER` in `packages/brand-logos/src/data.ts`) so the 9-mark
+    API is complete. **Must** be replaced with Venmo's official asset before production.
+  - **API shape:** framework-agnostic core (`renderSvg`, `logos`) at `.`; React components at
+    `./react`; Lit `<ft-brand-logo>` at `./lit`. Monochrome `currentColor` marks. Built with `tsc`
+    (`.js` extensions in source for Node-valid ESM output).
 - **Tailwind for React only.** React uses Tailwind utilities that reference `--ft-*` via the generated
   preset. Lit web components do NOT use Tailwind (utilities don't cross the shadow DOM) — they consume
   `--ft-*` CSS variables directly and ship compiled per-component CSS. Same token contract both ways.
