@@ -13,6 +13,7 @@ import {
   Badge,
 } from '@ft/react';
 import { Bell, LayoutDashboard, Wallet, ArrowLeftRight, CreditCard, Settings } from 'lucide-react';
+import { FtLogo } from '../FtLogo.js';
 
 const meta: Meta = {
   title: 'Organisms/Navigation & Layout',
@@ -23,9 +24,7 @@ type Story = StoryObj;
 
 const Brand = () => (
   <span className="flex items-center gap-2.5">
-    <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent text-body-medium font-semibold text-fg-on-accent">
-      1
-    </span>
+    <FtLogo size={24} className="text-accent" />
     <span className="text-body-large font-semibold text-fg">First Tech</span>
   </span>
 );

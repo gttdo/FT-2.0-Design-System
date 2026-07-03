@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import type { FtTopNavigationBar, FtDataTable, FtSidebar } from '@ft/web-components';
 import '@ft/web-components';
+import { FtLogo } from '../FtLogo.js';
 
 const meta: Meta = {
   title: 'Organisms/Navigation & Layout (Web Component)',
@@ -12,21 +13,7 @@ type Story = StoryObj;
 
 const Brand = () => (
   <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-    <span
-      style={{
-        display: 'flex',
-        width: 28,
-        height: 28,
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderRadius: 'var(--ft-radius-md)',
-        background: 'var(--ft-accent-default)',
-        color: 'var(--ft-text-on-accent)',
-        fontWeight: 600,
-      }}
-    >
-      1
-    </span>
+    <FtLogo size={24} style={{ color: 'var(--ft-accent-default)' }} />
     <span style={{ fontWeight: 600, color: 'var(--ft-text-primary)' }}>First Tech</span>
   </span>
 );
