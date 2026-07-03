@@ -7,7 +7,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Status Dot (Web Component)',
+  title: 'Components/Status Dot/Web Component',
   parameters: { a11y: { test: 'error' } },
   args: { type: 'success', label: 'Active' },
   argTypes: {

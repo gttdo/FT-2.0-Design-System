@@ -16,7 +16,7 @@ import {
 } from '@ft/react';
 
 const meta: Meta = {
-  title: 'Organisms/Content & Forms',
+  title: 'Organisms/Content & Forms/React',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

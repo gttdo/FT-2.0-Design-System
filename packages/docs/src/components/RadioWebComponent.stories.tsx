@@ -8,7 +8,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Radio (Web Component)',
+  title: 'Components/Radio/Web Component',
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Email', selected: false, state: 'default' },
   argTypes: {

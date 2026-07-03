@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { NotificationBanner, type NotificationBannerType } from '@ft/react';
 
 const meta = {
-  title: 'Components/Notification Banner',
+  title: 'Components/Notification Banner/React',
   component: NotificationBanner,
   parameters: { a11y: { test: 'error' } },
   args: { type: 'info', message: 'Your notification message appears here with details.' },

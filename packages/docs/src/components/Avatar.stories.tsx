@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Avatar, type AvatarType, type AvatarSize } from '@ft/react';
 
 const meta = {
-  title: 'Components/Avatar',
+  title: 'Components/Avatar/React',
   component: Avatar,
   parameters: { a11y: { test: 'error' } },
   args: { type: 'initials', size: 'medium', initials: 'AL', label: 'Ada Lovelace' },

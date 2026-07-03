@@ -9,7 +9,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Avatar (Web Component)',
+  title: 'Components/Avatar/Web Component',
   parameters: { a11y: { test: 'error' } },
   args: { type: 'initials', size: 'medium', initials: 'AL', label: 'Ada Lovelace' },
   argTypes: {

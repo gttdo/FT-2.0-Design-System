@@ -3,7 +3,7 @@ import { TextField, type TextFieldState } from '@ft/react';
 import { Mail } from 'lucide-react';
 
 const meta = {
-  title: 'Components/Text Field',
+  title: 'Components/Text Field/React',
   component: TextField,
   parameters: { a11y: { test: 'error' } },
   args: {

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { StatusDot, type StatusDotType } from '@ft/react';
 
 const meta = {
-  title: 'Components/Status Dot',
+  title: 'Components/Status Dot/React',
   component: StatusDot,
   parameters: { a11y: { test: 'error' } },
   args: { type: 'success', label: 'Active' },

@@ -5,7 +5,7 @@ import '@ft/web-components';
 import { FtLogo } from '../FtLogo.js';
 
 const meta: Meta = {
-  title: 'Organisms/Navigation & Layout (Web Component)',
+  title: 'Organisms/Navigation & Layout/Web Component',
   parameters: { a11y: { test: 'error' }, layout: 'fullscreen' },
 };
 export default meta;

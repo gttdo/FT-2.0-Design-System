@@ -3,7 +3,7 @@ import { IconButton, type IconButtonVariant, type IconButtonState } from '@ft/re
 import { Heart } from 'lucide-react';
 
 const meta = {
-  title: 'Components/Icon Button',
+  title: 'Components/Icon Button/React',
   component: IconButton,
   parameters: { a11y: { test: 'error' } },
   args: {

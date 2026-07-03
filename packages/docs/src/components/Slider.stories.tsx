@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Slider } from '@ft/react';
 
 const meta = {
-  title: 'Components/Slider',
+  title: 'Components/Slider/React',
   component: Slider,
   parameters: { a11y: { test: 'error' } },
   args: { value: 60, state: 'default', 'aria-label': 'Volume' },

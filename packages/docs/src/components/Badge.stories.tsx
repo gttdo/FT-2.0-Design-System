@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Badge, type BadgeType, type BadgeEmphasis } from '@ft/react';
 
 const meta = {
-  title: 'Components/Badge',
+  title: 'Components/Badge/React',
   component: Badge,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Badge', type: 'neutral', emphasis: 'subtle', showIcon: false },

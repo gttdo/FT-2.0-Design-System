@@ -10,7 +10,7 @@ const OPTIONS = (
 );
 
 const meta = {
-  title: 'Components/Select',
+  title: 'Components/Select/React',
   component: Select,
   parameters: { a11y: { test: 'error' } },
   args: {

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Progress } from '@ft/react';
 
 const meta = {
-  title: 'Components/Progress',
+  title: 'Components/Progress/React',
   component: Progress,
   parameters: { a11y: { test: 'error' } },
   args: { type: 'linear', value: 60, 'aria-label': 'Loading' },

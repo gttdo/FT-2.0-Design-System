@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Radio, type RadioState } from '@ft/react';
 
 const meta = {
-  title: 'Components/Radio',
+  title: 'Components/Radio/React',
   component: Radio,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Email', selected: false, state: 'default' },

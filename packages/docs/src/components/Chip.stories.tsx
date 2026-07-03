@@ -3,7 +3,7 @@ import { Chip, type ChipState } from '@ft/react';
 import { Check } from 'lucide-react';
 
 const meta = {
-  title: 'Components/Chip',
+  title: 'Components/Chip/React',
   component: Chip,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Savings', selected: false, state: 'default', showIcon: false },

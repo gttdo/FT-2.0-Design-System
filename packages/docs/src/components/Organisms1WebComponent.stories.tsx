@@ -4,7 +4,7 @@ import type { FtTransactionList } from '@ft/web-components';
 import '@ft/web-components';
 
 const meta: Meta = {
-  title: 'Organisms/Cards & Transactions (Web Component)',
+  title: 'Organisms/Cards & Transactions/Web Component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

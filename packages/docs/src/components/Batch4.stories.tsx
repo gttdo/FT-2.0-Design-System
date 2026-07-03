@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Calendar, DatePicker, BottomSheet, FileUploader, Button } from '@ft/react';
 
 const meta: Meta = {
-  title: 'Components/Dates & Files',
+  title: 'Components/Dates & Files/React',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

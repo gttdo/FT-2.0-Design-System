@@ -24,7 +24,7 @@ function WcSegmented({ value }: { value: string }) {
 }
 
 const meta: Meta = {
-  title: 'Components/Segmented Control (Web Component)',
+  title: 'Components/Segmented Control/Web Component',
   parameters: { a11y: { test: 'error' } },
 };
 

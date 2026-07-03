@@ -16,7 +16,7 @@ import { Bell, LayoutDashboard, Wallet, ArrowLeftRight, CreditCard, Settings } f
 import { FtLogo } from '../FtLogo.js';
 
 const meta: Meta = {
-  title: 'Organisms/Navigation & Layout',
+  title: 'Organisms/Navigation & Layout/React',
   parameters: { a11y: { test: 'error' }, layout: 'fullscreen' },
 };
 export default meta;

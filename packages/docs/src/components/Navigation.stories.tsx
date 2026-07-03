@@ -2,7 +2,10 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Breadcrumbs, Pagination, Stepper } from '@ft/react';
 
-const meta: Meta = { title: 'Components/Navigation', parameters: { a11y: { test: 'error' } } };
+const meta: Meta = {
+  title: 'Components/Navigation/React',
+  parameters: { a11y: { test: 'error' } },
+};
 export default meta;
 type Story = StoryObj;
 

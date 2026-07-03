@@ -4,7 +4,7 @@ import type { FtBottomSheet } from '@ft/web-components';
 import '@ft/web-components';
 
 const meta: Meta = {
-  title: 'Components/Dates & Files (Web Component)',
+  title: 'Components/Dates & Files/Web Component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

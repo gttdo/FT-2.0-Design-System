@@ -10,7 +10,7 @@ import {
 import { ShoppingCart, Banknote, Fuel, Tv, CreditCard } from 'lucide-react';
 
 const meta: Meta = {
-  title: 'Organisms/Cards & Transactions',
+  title: 'Organisms/Cards & Transactions/React',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

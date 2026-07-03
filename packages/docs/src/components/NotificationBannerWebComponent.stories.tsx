@@ -7,7 +7,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Notification Banner (Web Component)',
+  title: 'Components/Notification Banner/Web Component',
   parameters: { a11y: { test: 'error' } },
   args: { type: 'info', message: 'Your notification message appears here with details.' },
   argTypes: {

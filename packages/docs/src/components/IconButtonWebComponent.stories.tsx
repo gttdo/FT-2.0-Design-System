@@ -9,7 +9,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Icon Button (Web Component)',
+  title: 'Components/Icon Button/Web Component',
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Favorite', variant: 'primary', state: 'default' },
   argTypes: {

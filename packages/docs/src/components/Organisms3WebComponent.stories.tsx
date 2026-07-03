@@ -4,7 +4,7 @@ import type { FtKPIRow, FtTabsPanel, FtSelect } from '@ft/web-components';
 import '@ft/web-components';
 
 const meta: Meta = {
-  title: 'Organisms/Content & Forms (Web Component)',
+  title: 'Organisms/Content & Forms/Web Component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

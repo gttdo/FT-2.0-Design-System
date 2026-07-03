@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import '@ft/web-components'; // registers group + atom elements
 
 const meta: Meta = {
-  title: 'Components/Groups (Web Component)',
+  title: 'Components/Groups/Web Component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

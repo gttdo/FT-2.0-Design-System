@@ -8,7 +8,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Chip (Web Component)',
+  title: 'Components/Chip/Web Component',
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Savings', selected: false, state: 'default' },
   argTypes: {

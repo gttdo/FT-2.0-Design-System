@@ -8,7 +8,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Switch (Web Component)',
+  title: 'Components/Switch/Web Component',
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Notifications', value: false, state: 'default' },
   argTypes: {

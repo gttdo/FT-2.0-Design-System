@@ -4,7 +4,7 @@ import { KPI, EmptyState, Tooltip, Tabs, Accordion, SearchField, Button } from '
 import { Inbox } from 'lucide-react';
 
 const meta: Meta = {
-  title: 'Components/Data & Disclosure',
+  title: 'Components/Data & Disclosure/React',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

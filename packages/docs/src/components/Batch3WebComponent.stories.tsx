@@ -4,7 +4,7 @@ import type { FtMenu, FtModal, FtMobileBottomNav } from '@ft/web-components';
 import '@ft/web-components';
 
 const meta: Meta = {
-  title: 'Components/Overlays & Mobile (Web Component)',
+  title: 'Components/Overlays & Mobile/Web Component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

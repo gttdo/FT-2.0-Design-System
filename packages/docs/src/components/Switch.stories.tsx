@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Switch, type SwitchState } from '@ft/react';
 
 const meta = {
-  title: 'Components/Switch',
+  title: 'Components/Switch/React',
   component: Switch,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Notifications', value: false, state: 'default' },

@@ -4,7 +4,7 @@ import type { FtTabs } from '@ft/web-components';
 import '@ft/web-components';
 
 const meta: Meta = {
-  title: 'Components/Data & Disclosure (Web Component)',
+  title: 'Components/Data & Disclosure/Web Component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

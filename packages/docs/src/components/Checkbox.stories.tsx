@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Checkbox, type CheckboxSelected, type CheckboxState } from '@ft/react';
 
 const meta = {
-  title: 'Components/Checkbox',
+  title: 'Components/Checkbox/React',
   component: Checkbox,
   parameters: { a11y: { test: 'error' } },
   args: { label: 'Remember me', selected: false, state: 'default' },

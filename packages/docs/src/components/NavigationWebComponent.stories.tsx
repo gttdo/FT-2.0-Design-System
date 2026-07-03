@@ -4,7 +4,7 @@ import type { FtBreadcrumbs } from '@ft/web-components';
 import '@ft/web-components';
 
 const meta: Meta = {
-  title: 'Components/Navigation (Web Component)',
+  title: 'Components/Navigation/Web Component',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;

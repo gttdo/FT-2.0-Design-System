@@ -13,7 +13,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Text Field (Web Component)',
+  title: 'Components/Text Field/Web Component',
   parameters: { a11y: { test: 'error' } },
   args: {
     label: 'Email',

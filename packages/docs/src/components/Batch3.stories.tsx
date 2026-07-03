@@ -13,7 +13,7 @@ import {
 import { Check, Home, ArrowLeftRight, PiggyBank, MoreHorizontal, MoreVertical } from 'lucide-react';
 
 const meta: Meta = {
-  title: 'Components/Overlays & Mobile',
+  title: 'Components/Overlays & Mobile/React',
   parameters: { a11y: { test: 'error' } },
 };
 export default meta;
