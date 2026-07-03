@@ -22,3 +22,4 @@ export {
   type IconButtonState,
 } from './IconButton.js';
 export { Chip, type ChipProps, type ChipState } from './Chip.js';
+export { Avatar, type AvatarProps, type AvatarType, type AvatarSize } from './Avatar.js';

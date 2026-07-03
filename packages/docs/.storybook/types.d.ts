@@ -71,5 +71,13 @@ declare namespace JSX {
       children?: unknown;
       key?: string | number;
     };
+    'ft-avatar': {
+      type?: 'initials' | 'icon';
+      size?: 'small' | 'medium' | 'large';
+      initials?: string;
+      label?: string;
+      children?: unknown;
+      key?: string | number;
+    };
   }
 }
