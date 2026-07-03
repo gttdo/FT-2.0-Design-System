@@ -100,5 +100,15 @@ declare namespace JSX {
       label?: string;
       key?: string | number;
     };
+    'ft-select': {
+      label?: string;
+      value?: string;
+      helper?: string;
+      'show-helper'?: boolean;
+      required?: boolean;
+      state?: 'default' | 'focus' | 'filled' | 'error' | 'success' | 'disabled';
+      ref?: import('react').Ref<HTMLElement>;
+      key?: string | number;
+    };
   }
 }
