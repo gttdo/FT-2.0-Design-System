@@ -41,3 +41,9 @@ export { CheckboxGroup, RadioGroup, ChipGroup, type GroupProps } from './groups.
 export { Breadcrumbs, type BreadcrumbsProps, type BreadcrumbItem } from './Breadcrumbs.js';
 export { Pagination, type PaginationProps } from './Pagination.js';
 export { Stepper, type StepperProps } from './Stepper.js';
+export { KPI, type KPIProps, type KPIDelta } from './KPI.js';
+export { EmptyState, type EmptyStateProps } from './EmptyState.js';
+export { Tooltip, type TooltipProps } from './Tooltip.js';
+export { Tabs, type TabsProps, type TabItem } from './Tabs.js';
+export { Accordion, type AccordionProps } from './Accordion.js';
+export { SearchField, type SearchFieldProps } from './SearchField.js';

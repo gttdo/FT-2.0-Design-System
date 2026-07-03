@@ -135,5 +135,32 @@ declare namespace JSX {
       label?: string;
       key?: string | number;
     };
+    'ft-kpi': {
+      label?: string;
+      value?: string;
+      delta?: string;
+      'delta-type'?: 'positive' | 'negative' | 'neutral';
+      key?: string | number;
+    };
+    'ft-empty-state': {
+      heading?: string;
+      message?: string;
+      children?: unknown;
+      key?: string | number;
+    };
+    'ft-tooltip': { label?: string; children?: unknown; key?: string | number };
+    'ft-tabs': {
+      value?: string;
+      label?: string;
+      ref?: import('react').Ref<HTMLElement>;
+      key?: string | number;
+    };
+    'ft-accordion': { heading?: string; body?: string; expanded?: boolean; key?: string | number };
+    'ft-search-field': {
+      value?: string;
+      placeholder?: string;
+      label?: string;
+      key?: string | number;
+    };
   }
 }
