@@ -13,7 +13,7 @@ type Story = StoryObj;
 
 const Brand = () => (
   <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-    <FtLogo size={24} style={{ color: 'var(--ft-accent-default)' }} />
+    <FtLogo size={24} style={{ color: 'var(--ft-text-primary)' }} />
     <span style={{ fontWeight: 600, color: 'var(--ft-text-primary)' }}>First Tech</span>
   </span>
 );

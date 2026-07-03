@@ -24,7 +24,7 @@ type Story = StoryObj;
 
 const Brand = () => (
   <span className="flex items-center gap-2.5">
-    <FtLogo size={24} className="text-accent" />
+    <FtLogo size={24} className="text-fg" />
     <span className="text-body-large font-semibold text-fg">First Tech</span>
   </span>
 );
