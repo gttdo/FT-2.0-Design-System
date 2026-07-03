@@ -162,5 +162,26 @@ declare namespace JSX {
       label?: string;
       key?: string | number;
     };
+    'ft-toast': { message?: string; action?: string; children?: unknown; key?: string | number };
+    'ft-menu': { label?: string; ref?: import('react').Ref<HTMLElement>; key?: string | number };
+    'ft-modal': {
+      open?: boolean;
+      heading?: string;
+      children?: unknown;
+      key?: string | number;
+    };
+    'ft-coach-tip': { heading?: string; body?: string; children?: unknown; key?: string | number };
+    'ft-mobile-top-app-bar': {
+      heading?: string;
+      back?: boolean;
+      children?: unknown;
+      key?: string | number;
+    };
+    'ft-mobile-bottom-nav': {
+      value?: string;
+      label?: string;
+      ref?: import('react').Ref<HTMLElement>;
+      key?: string | number;
+    };
   }
 }
