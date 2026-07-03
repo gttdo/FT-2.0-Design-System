@@ -32,3 +32,8 @@ export {
   type NotificationBannerProps,
   type NotificationBannerType,
 } from './NotificationBanner.js';
+export {
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentedControlOption,
+} from './SegmentedControl.js';

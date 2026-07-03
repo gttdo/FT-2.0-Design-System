@@ -12,3 +12,4 @@ export { FtProgress, type FtProgressType } from './Progress.js';
 export { FtSlider, type FtSliderState } from './Slider.js';
 export { FtSelect, type FtSelectState, type FtSelectOption } from './Select.js';
 export { FtNotificationBanner, type FtNotificationBannerType } from './NotificationBanner.js';
+export { FtSegmentedControl, type FtSegmentedControlOption } from './SegmentedControl.js';

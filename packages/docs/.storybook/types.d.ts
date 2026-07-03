@@ -116,5 +116,11 @@ declare namespace JSX {
       style?: import('react').CSSProperties;
       key?: string | number;
     };
+    'ft-segmented-control': {
+      value?: string;
+      label?: string;
+      ref?: import('react').Ref<HTMLElement>;
+      key?: string | number;
+    };
   }
 }
