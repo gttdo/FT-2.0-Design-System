@@ -8,6 +8,7 @@
   "scripts": {
     "storybook": "storybook dev -p 6006 --no-open",
     "build": "storybook build -o storybook-static",
+    "build-storybook": "storybook build -o storybook-static",
     "typecheck": "tsc --noEmit",
     "test": "echo \"[@ft/docs] stories are validated by the build\" && exit 0",
     "chromatic": "chromatic"
